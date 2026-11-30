@@ -115,10 +115,17 @@ h1,h2,h3{font-weight:400;text-wrap:balance}
 .wordmark{position:absolute;left:50%;transform:translateX(-50%);bottom:-.18em;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(120px,30vw,420px);letter-spacing:-.06em;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(238,237,232,.14);pointer-events:none}
 
 /* floating nav */
-.pill{position:fixed;z-index:40;left:50%;bottom:24px;transform:translateX(-50%);display:grid;grid-template-columns:56px 1fr 56px;align-items:center;width:min(340px,calc(100% - 32px));height:56px;background:var(--panel);border:1px solid var(--line);border-radius:2px}
+.pill{position:fixed;z-index:40;left:50%;bottom:24px;transform:translateX(-50%);display:grid;grid-template-columns:56px minmax(0,1fr) auto 56px;align-items:center;width:max-content;min-width:min(340px,calc(100% - 32px));max-width:calc(100% - 32px);height:56px;background:var(--panel);border:1px solid var(--line);border-radius:2px}
 .pill a,.pill button{display:grid;place-items:center;height:100%;color:var(--ink)}
 .pill svg{width:20px;height:20px}
-.pill-label{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;overflow:hidden;white-space:nowrap}
+.pill-label{min-width:170px;padding:0 10px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;overflow:hidden;white-space:nowrap}
+.pill-label span{display:block;overflow:hidden;text-overflow:ellipsis}
+/* The pill's always-visible action: a request, or a call once the config has a phone. On wide screens the pill is as wide as
+   the section name and the action need (the name's minimum keeps it steady while the home page scrolls through its short
+   section names); on phones it spans the screen, shows the short word and cuts a long name with an ellipsis. */
+.pill a.pill-act{height:40px;margin-left:8px;padding:0 14px;background:var(--supply);color:var(--night);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .45s,filter .2s}
+.pill a.pill-act:hover{filter:brightness(1.12)}
+.act-short{display:none}
 .burger{gap:4px;place-content:center}
 .burger i{display:block;width:17px;height:1.4px;background:var(--ink)}
 .menu{position:fixed;inset:0;z-index:60;background:rgba(11,13,14,.94);display:grid;place-items:center}
@@ -208,6 +215,10 @@ fieldset.field legend{font-family:var(--mono);font-size:10.5px;letter-spacing:.1
   .f-top{grid-template-columns:1fr 1fr}
 }
 @media (max-width:560px){
+  .pill{width:calc(100% - 32px);min-width:0}
+  .act-full{display:none}
+  .act-short{display:inline}
+  .pill-label{min-width:0;padding:0;letter-spacing:.2em}
   .brand{font-size:13px}
   .brand small{font-size:8.5px}
   .lang-link,.book-link{font-size:10.5px;letter-spacing:.1em}

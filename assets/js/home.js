@@ -1,5 +1,5 @@
 /* Home page: hero air field, system diagram, cooling/heating switch and the demo booking form.
-   Ported from the original J&D page. Text comes from the page (translated at build time). */
+   Ported from the original one-page design. Text comes from the page (translated at build time). */
 (function () {
   "use strict";
   var $ = function (s) { return document.querySelector(s); };
@@ -93,6 +93,34 @@
   if (mCool && mHeat) {
     mCool.addEventListener("click", function () { setMode(false); });
     mHeat.addEventListener("click", function () { setMode(true); });
+  }
+  /* season-aware opening: the home page sets body.heat inline in the brand's heating months; sync the switch and labels */
+  if (mCool && mHeat && heatMode()) setMode(true);
+
+  /* symptom picker: one symptom at a time; it marks the parts usually behind it and may switch the mode */
+  var sym = $("#symptoms");
+  if (sym && mCool && mHeat) {
+    var chips = [].slice.call(sym.querySelectorAll(".sym-chip")), panels = {}, picked = null;
+    [].forEach.call(sym.querySelectorAll(".sym"), function (p) { panels[p.getAttribute("data-sym")] = p; });
+    var pick = function (id) {
+      picked = id === picked ? null : id;
+      var panel = picked ? panels[picked] : null, parts = panel ? panel.getAttribute("data-parts").split(" ") : [];
+      chips.forEach(function (c) { c.setAttribute("aria-expanded", String(c.getAttribute("data-sym") === picked)); });
+      Object.keys(panels).forEach(function (k) { panels[k].classList.toggle("on", k === picked); });
+      Object.keys(partEls).forEach(function (k) { partEls[k].classList.toggle("suspect", parts.indexOf(k) > -1); });
+      steps.forEach(function (s) {
+        var on = parts.indexOf(s.getAttribute("data-part")) > -1, flag = s.querySelector(".sus-flag");
+        flag.textContent = on ? panel.getAttribute("data-flag") : "";
+        flag.hidden = !on;
+      });
+      var mode = panel && panel.getAttribute("data-mode");
+      if (mode) setMode(mode === "heat");
+    };
+    chips.forEach(function (c) { c.addEventListener("click", function () { pick(c.getAttribute("data-sym")); }); });
+    sym.querySelector(".sym-chips").hidden = false;
+    sym.setAttribute("data-enhanced", "");
+    var linked = location.hash.indexOf("#sym-") === 0 ? location.hash.slice(5) : "";
+    if (Object.prototype.hasOwnProperty.call(panels, linked)) { pick(linked); panels[linked].scrollIntoView({ block: "center" }); }
   }
 })();
 

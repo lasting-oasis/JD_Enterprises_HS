@@ -1,4 +1,6 @@
-/* Home page: hero air field, system diagram, services, plans and booking. Ported from the original J&D page. */
+/* Home page: hero air field, system diagram, services, plans and booking. Ported from the original one-page design. */
+/* In Heating the accent is the brand's heat color (the switch, or the season at load). */
+body.heat{--supply:var(--heat)}
 .hero{position:relative;height:calc(100svh - 110px);min-height:560px;overflow:hidden}
 #air{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 30%,var(--night) 92%);pointer-events:none}
@@ -11,6 +13,31 @@
 .hp .cta{display:inline-flex;align-items:center;gap:12px;margin-top:20px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--supply);padding-bottom:6px}
 .readout{position:absolute;z-index:2;left:var(--pad);top:calc(clamp(84px,11vh,120px) + clamp(64px,13.2vw,230px) * .9 + 18px);display:flex;gap:22px;color:var(--muted)}
 .readout b{color:var(--ink);font-weight:500}
+/* symptom picker: chips, one panel at a time (all six as a list without JavaScript) */
+.symptoms{padding:110px var(--pad) 100px;border-top:1px solid var(--line)}
+.sym-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
+.sym-chips[hidden],.step .sus-flag[hidden]{display:none}
+.sym-chip{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;border:1px solid rgba(238,237,232,.45);padding:13px 18px;color:var(--ink);transition:background .25s,color .25s,border-color .25s}
+.sym-chip:hover{border-color:var(--supply)}
+.sym-chip[aria-expanded="true"]{background:var(--supply);border-color:var(--supply);color:var(--night)}
+.sym-list{margin-top:34px}
+.sym{padding:34px 0;border-top:1px solid var(--line)}
+.symptoms[data-enhanced] .sym{display:none;border-top:0;border-left:2px solid var(--supply);padding:6px 0 6px clamp(18px,3vw,34px);transition:border-color .6s}
+.symptoms[data-enhanced] .sym.on{display:block}
+.sym h3{font-family:var(--display);font-stretch:112%;font-weight:400;font-size:clamp(24px,2.6vw,38px);letter-spacing:-.03em;line-height:1.08;max-width:24ch}
+.sym-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);margin-top:28px}
+.sym .mono{color:var(--muted)}
+.sym-parts{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:14px}
+.sym-parts a{display:inline-block;border:1px dashed rgba(238,237,232,.5);padding:8px 12px;font-size:15px;text-decoration:none;transition:border-color .25s,color .25s}
+.sym-parts a:hover{border-color:var(--supply);color:var(--supply)}
+.sym-why{margin-top:18px;color:rgba(238,237,232,.8);font-weight:300;max-width:46ch}
+.sym-checks{margin-top:14px;display:grid;gap:10px;max-width:52ch}
+.sym-checks li{position:relative;padding-left:22px;color:rgba(238,237,232,.86);font-weight:300}
+.sym-checks li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:1px;background:var(--supply)}
+.sym-note{margin-top:20px;border:1px solid var(--heat);padding:12px 14px;max-width:52ch;font-size:15px}
+.sym-next{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 22px;margin-top:30px;padding-top:18px;border-top:1px dashed var(--line)}
+.sym-next a{text-underline-offset:4px}
+.sym-next .cta{margin-top:0;margin-left:auto}
 .system{position:relative;padding:120px var(--pad) 60px;border-top:1px solid var(--line)}
 .sys-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
 .h2 sup{font-family:var(--mono);font-size:12px;letter-spacing:.1em;vertical-align:top;margin-left:6px;color:var(--muted);font-style:normal}
@@ -62,6 +89,11 @@ body.heat .f-exhaust{stroke:var(--cold)}
 .part.on .dg-label{fill:var(--ink)}
 .part.on .hl{stroke:var(--supply);transition:stroke .4s}
 .tstat-screen{fill:var(--supply);transition:fill .6s}
+/* parts and steps a picked symptom points at */
+.diagram.focus .part.suspect{opacity:.82}
+.part.suspect .hl{stroke:var(--ink);stroke-dasharray:6 5}
+.part.suspect.on .hl{stroke:var(--supply)}
+.part.suspect .dg-label{fill:var(--ink)}
 
 /* steps */
 .steps{display:grid}
@@ -71,11 +103,18 @@ body.heat .f-exhaust{stroke:var(--cold)}
 .step:first-child{border-top:0}
 .step.on{opacity:1}
 .step .mono{color:var(--muted)}
+.step{scroll-margin-top:14vh}
+.step .sus-flag{color:var(--ink);display:flex;align-items:center;gap:9px}
+.step .sus-flag::before{content:"";width:9px;height:9px;border:1px dashed var(--ink);flex:none}
 .step h3{font-family:var(--display);font-stretch:112%;font-weight:400;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.03em;line-height:1.05}
 .step p.t{color:rgba(238,237,232,.8);font-weight:300;max-width:46ch}
 .svc-tag{display:flex;gap:12px;align-items:baseline;padding-top:14px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
 .svc-tag b{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--supply);font-weight:500;white-space:nowrap;transition:color .6s}
 .services{padding:120px var(--pad);border-top:1px solid var(--line)}
+.svc-card{margin-top:56px;max-width:640px;padding:28px 30px;border:1px solid var(--line);border-left:2px solid var(--supply)}
+.svc-card .svc-card-h{font-family:var(--display);font-stretch:118%;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em;line-height:1.05;font-weight:400;margin:10px 0 14px}
+.svc-card p{color:rgba(238,237,232,.72);font-weight:300;font-size:15px;margin-top:8px}
+.svc-card .svc-card-note{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
 .svc-list{margin-top:56px;border-top:1px solid var(--line)}
 .svc{display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1.4fr) 150px;gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .35s}
 .svc::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--supply);transition:width .5s cubic-bezier(.6,0,.2,1)}
@@ -86,6 +125,17 @@ body.heat .f-exhaust{stroke:var(--cold)}
 .svc p{color:rgba(238,237,232,.72);font-weight:300;font-size:15px}
 .svc .price{text-align:right;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
 .svc .price b{display:block;font-family:var(--display);font-stretch:110%;font-size:22px;color:var(--ink);font-weight:400;letter-spacing:-.01em}
+/* who the brand serves: three doors to existing pages, at the end of Services */
+.doors{margin-top:84px}
+.doors .h3{margin:0;color:var(--muted)}
+.doors ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 clamp(20px,3vw,44px);margin-top:20px}
+.door{position:relative;display:grid;gap:12px;align-content:start;height:100%;padding:24px 40px 30px 0;border-top:1px solid var(--line);text-decoration:none}
+.door::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--supply);transition:width .5s cubic-bezier(.6,0,.2,1)}
+.door:hover::before,.door:focus-visible::before{width:100%}
+.door b{font-family:var(--display);font-stretch:118%;font-weight:400;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;line-height:1.05}
+.door span{color:rgba(238,237,232,.72);font-weight:300;font-size:15px;max-width:40ch}
+.door i{position:absolute;right:2px;top:26px;font-style:normal;font-family:var(--mono);color:var(--supply);transition:transform .3s,color .6s}
+.door:hover i{transform:translateX(4px)}
 .plans{padding:120px var(--pad);border-top:1px solid var(--line)}
 .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
 .plate{position:relative;background:linear-gradient(160deg,#1a1f21,#121618);border:1px solid #2b3337;padding:30px 28px 28px;display:flex;flex-direction:column;gap:22px}
@@ -139,7 +189,10 @@ body.heat .f-exhaust{stroke:var(--cold)}
   .sys-stage{top:0;height:auto;z-index:5;background:var(--night);padding:12px 0 10px;margin:0 calc(var(--pad) * -1);padding-left:var(--pad);padding-right:var(--pad);border-bottom:1px solid var(--line)}
   .diagram{height:42vh;flex:none}
   .stage-read{display:none}
-  .step{min-height:56vh}
+  .step{min-height:56vh;scroll-margin-top:47vh}
+  .sym-cols{grid-template-columns:1fr}
+  .symptoms{padding:80px var(--pad) 70px}
+  .sym-next .cta{margin-left:0}
   .svc{grid-template-columns:40px 1fr;gap:6px 14px}
   .svc p,.svc .price{grid-column:2;text-align:left}
   .plan-grid{grid-template-columns:1fr}
