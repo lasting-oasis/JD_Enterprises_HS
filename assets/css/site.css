@@ -34,6 +34,8 @@ h1,h2,h3{font-weight:400;text-wrap:balance}
 .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);background:var(--night);background:color-mix(in srgb,var(--night) 94%,transparent);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .3s}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-stretch:125%;font-weight:600;font-size:15px;letter-spacing:.02em;text-transform:uppercase}
 .brand svg{width:24px;height:24px;flex:none}
+/* A client's own image logo (config logo.image) shows larger than the line mark, so its detail reads. */
+.brand-img{width:44px;height:44px;object-fit:contain;flex:none}
 .brand span{display:grid;line-height:1.05}
 .brand small{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;font-weight:400;opacity:.85;margin-top:3px}
 .lang-link{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--line);padding:6px 0 3px}
@@ -86,9 +88,11 @@ h1,h2,h3{font-weight:400;text-wrap:balance}
 .on-light figcaption{color:var(--paper-muted)}
 .lockup{display:flex;align-items:center;gap:12px;font-family:var(--display);font-stretch:125%;font-weight:600;font-size:20px;letter-spacing:.02em;text-transform:uppercase}
 .lockup svg{width:34px;height:34px;flex:none}
+.lockup-img{width:52px;height:52px;object-fit:contain;flex:none}
 .lockup span{display:grid;line-height:1.05}
 .lockup small{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;font-weight:400;margin-top:4px}
 .mark-only svg{width:64px;height:64px}
+.mark-img{width:120px;height:120px;object-fit:contain}
 .icon-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:26px;padding:0}
 .icon-tile{display:grid;justify-items:start;gap:18px;padding:20px;border:1px solid var(--line)}
 .icon-tile svg{width:44px;height:44px;color:var(--paper-ink)}
@@ -130,6 +134,7 @@ h1,h2,h3{font-weight:400;text-wrap:balance}
 .pill{position:fixed;z-index:40;left:50%;bottom:24px;transform:translateX(-50%);display:grid;grid-template-columns:56px minmax(0,1fr) auto 56px;align-items:center;width:max-content;min-width:min(340px,calc(100% - 32px));max-width:calc(100% - 32px);height:56px;background:var(--panel);border:1px solid var(--line);border-radius:2px}
 .pill a,.pill button{display:grid;place-items:center;height:100%;color:var(--ink)}
 .pill svg{width:20px;height:20px}
+.pill-img{width:30px;height:30px;object-fit:contain;display:block}
 .pill-label{min-width:170px;padding:0 10px;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;overflow:hidden;white-space:nowrap}
 .pill-label span{display:block;overflow:hidden;text-overflow:ellipsis}
 /* The pill's always-visible action: a request, or a call once the config has a phone. On wide screens the pill is as wide as
@@ -232,6 +237,7 @@ fieldset.field legend{font-family:var(--mono);font-size:10.5px;letter-spacing:.1
   .act-short{display:inline}
   .pill-label{min-width:0;padding:0;letter-spacing:.2em}
   .brand{font-size:13px}
+  .brand-img{width:38px;height:38px}
   .brand small{font-size:8.5px}
   .lang-link{font-size:10.5px;letter-spacing:.1em}
   .top-links{gap:12px}
