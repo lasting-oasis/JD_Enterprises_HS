@@ -53,6 +53,11 @@ h1,h2,h3{font-weight:400;text-wrap:balance}
 .top-act{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;background:var(--action);color:var(--action-ink);font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:filter .2s}
 .top-act svg{width:18px;height:18px;flex:none}
 .top-act:hover{filter:brightness(1.1)}
+/* Availability: the second action, outlined in the cooling color, beside the call. */
+.top-avail{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border:2px solid var(--cold);color:var(--cold);font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.top-avail svg{width:18px;height:18px;flex:none}
+.top-avail:hover,.top-avail[aria-current]{background:color-mix(in srgb,var(--cold) 14%,transparent)}
+.top-avail:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .lang-short{display:none}
 .top-act:focus-visible,.pill a.pill-act:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
@@ -240,8 +245,15 @@ fieldset.field legend{font-family:var(--mono);font-size:10.5px;letter-spacing:.1
 }
 /* Narrow phones: the header action becomes a 44 px square with its icon (its words stay for screen readers), and the language
    switch shows the language's own name. The number itself stays on the hero's button and the pill's call. */
+/* Under 760 px the header's two actions are 44 px icon buttons (their words stay for screen readers) and the
+   language switch shows the language's own name, so the header fits with the availability button. */
+@media (max-width:760px){
+  .top-act,.top-avail{width:44px;padding:0;justify-content:center}
+  .top-act span,.top-avail span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+  .top .lang-full{display:none}
+  .top .lang-short{display:inline}
+}
 @media (max-width:480px){
-  .top-act{width:44px;padding:0;justify-content:center}
   .top-act svg{width:20px;height:20px}
   .top-act span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
   .top .lang-full{display:none}
