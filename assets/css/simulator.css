@@ -46,7 +46,7 @@
 @media (max-width:900px){
   .sim{grid-template-columns:1fr}.sim-out{position:static}
   /* on a phone the readout sits below the sliders, so a one-line net profit stays in view while sliding */
-  .sim-mini{display:flex;justify-content:space-between;align-items:baseline;position:sticky;top:0;z-index:2;margin:0 0 14px;padding:10px 14px;background:var(--night);color:var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .sim-mini{display:flex;justify-content:space-between;align-items:baseline;position:sticky;top:var(--top-h);z-index:2;margin:0 0 14px;padding:10px 14px;background:var(--night);color:var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
   .sim-mini b{font-family:var(--display);font-stretch:125%;font-weight:400;font-size:20px;letter-spacing:-.01em;text-transform:none}
 }
 @media (prefers-reduced-motion:reduce){.sim *{transition:none!important}}

@@ -74,6 +74,13 @@
     $("#stepName").textContent = step.getAttribute("data-name");
     setReadings();
   };
+  // While the system section sits under the top edge of the screen, narrow layouts let the diagram's panel take the top
+  // (home.css: body.in-system); wide layouts ignore the class.
+  var sysSec = document.getElementById("system");
+  if (sysSec && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { document.body.classList.toggle("in-system", es[0].isIntersecting); },
+      { rootMargin: "0px 0px -99% 0px" }).observe(sysSec);
+  }
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) activate(e.target); }); }, { rootMargin: "-48% 0px -48% 0px" });
     steps.forEach(function (s) { io.observe(s); });
